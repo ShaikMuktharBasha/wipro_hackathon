@@ -613,3 +613,377 @@ body {
   width: 20px;
   height: 20px;
 }
+
+/* App navigation menu */
+.nav-menu {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.nav-btn {
+  background: rgba(13, 19, 44, 0.4);
+  border: 1px solid var(--border-color);
+  color: var(--color-text-secondary);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.nav-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--color-text-primary);
+  border-color: var(--border-color-hover);
+}
+
+.nav-btn.active {
+  background: var(--color-primary-glow);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+/* Logic View Layout */
+.logic-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 1024px) {
+  .logic-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Logic Card specifics */
+.logic-explanation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logic-explanation-card p {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.math-formula {
+  background: rgba(5, 7, 18, 0.4);
+  border-left: 4px solid var(--color-secondary);
+  padding: 16px;
+  border-radius: 0 10px 10px 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Simulator styling */
+.sim-card {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .sim-card {
+    grid-column: span 1;
+  }
+}
+
+.sim-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.sim-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.sim-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.sim-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sim-array-wrapper {
+  overflow-x: auto;
+  padding: 12px 0;
+  margin: 16px 0;
+}
+
+.sim-array {
+  display: flex;
+  gap: 12px;
+  min-width: max-content;
+  padding: 4px;
+}
+
+.sim-element {
+  background: rgba(5, 7, 18, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px;
+  width: 90px;
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.sim-element-idx {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: 6px;
+}
+
+.sim-element-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.sim-element-smoothed {
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+/* Simulator Highlighting States */
+.sim-element.in-window {
+  border-color: var(--color-primary-glow);
+  background: rgba(99, 102, 241, 0.08);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.1) inset;
+}
+
+.sim-element.active {
+  border-color: var(--color-secondary);
+  background: rgba(14, 165, 233, 0.15);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.3);
+  transform: translateY(-4px);
+}
+
+.sim-element.outlier {
+  border-color: var(--color-anomaly);
+  background: rgba(244, 63, 94, 0.15);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.3);
+}
+
+.sim-element-tag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.sim-element.in-window .sim-element-tag {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.sim-element.active .sim-element-tag {
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.sim-element.outlier .sim-element-tag {
+  background: var(--color-anomaly);
+  color: #fff;
+}
+
+/* Simulator calculation visualizer */
+.sim-math-details {
+  background: rgba(5, 7, 18, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  font-family: var(--font-sans);
+}
+
+.sim-math-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 6px;
+}
+
+.sim-math-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.sim-math-step:last-child {
+  margin-bottom: 0;
+}
+
+.sim-math-step span {
+  font-family: var(--font-sans);
+}
+
+.sim-math-step strong {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.sim-math-step.result-highlight {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+  border-left: 3px solid transparent;
+}
+
+.sim-math-step.result-highlight.outlier-tag {
+  border-left-color: var(--color-anomaly);
+  background: rgba(244, 63, 94, 0.05);
+}
+
+.sim-math-step.result-highlight.normal-tag {
+  border-left-color: var(--color-accent);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+/* IDE Code Viewer Mockup */
+.code-viewer-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.code-editor-header {
+  background: #090d20;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px 12px 0 0;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.code-editor-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.code-editor-tab {
+  background: rgba(5, 7, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: none;
+  padding: 6px 14px;
+  border-radius: 6px 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-indicator-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+}
+
+.code-editor-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.code-editor-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.code-editor-dot.red { background-color: #ef4444; }
+.code-editor-dot.yellow { background-color: #f59e0b; }
+.code-editor-dot.green { background-color: #10b981; }
+
+.code-container {
+  background: #03050c;
+  border-radius: 0 0 12px 12px;
+  padding: 16px;
+  overflow: auto;
+  max-height: 480px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.code-container pre {
+  margin: 0;
+}
+
+.code-line {
+  display: flex;
+}
+
+.code-ln {
+  width: 28px;
+  color: var(--color-text-muted);
+  user-select: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  margin-right: 12px;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.code-content {
+  flex: 1;
+  white-space: pre;
+}
+
+/* Custom code colors for standard syntax highlighting representation */
+.token-kw { color: #f472b6; font-weight: 500; } /* Keyword */
+.token-fn { color: #60a5fa; } /* Function */
+.token-str { color: #34d399; } /* String */
+.token-num { color: #fb923c; } /* Number */
+.token-comment { color: #6b7280; font-style: italic; } /* Comment */
+.token-op { color: #a5b4fc; } /* Operator */
