@@ -74,6 +74,7 @@ const SIM_K = 1;
 
 function App() {
   const [activeView, setActiveView] = useState('dashboard'); // 'dashboard' | 'logic'
+  const [activeCodeTab, setActiveCodeTab] = useState('js'); // 'js' | 'c'
   
   // Dashboard States
   const [activePreset, setActivePreset] = useState('default');
@@ -987,10 +988,22 @@ function App() {
             <section className="code-viewer-card">
               <div className="code-editor-header">
                 <div className="code-editor-tabs">
-                  <div className="code-editor-tab">
-                    <span className="tab-indicator-dot"></span>
-                    <FileCode size={14} /> api/index.js (Outlier logic)
-                  </div>
+                  <button
+                    type="button"
+                    className={`code-editor-tab ${activeCodeTab === 'js' ? 'active' : ''}`}
+                    onClick={() => setActiveCodeTab('js')}
+                  >
+                    <span className="tab-indicator-dot" style={{ backgroundColor: activeCodeTab === 'js' ? 'var(--color-secondary)' : 'transparent' }}></span>
+                    <FileCode size={14} /> api/index.js (JS)
+                  </button>
+                  <button
+                    type="button"
+                    className={`code-editor-tab ${activeCodeTab === 'c' ? 'active' : ''}`}
+                    onClick={() => setActiveCodeTab('c')}
+                  >
+                    <span className="tab-indicator-dot" style={{ backgroundColor: activeCodeTab === 'c' ? 'var(--color-secondary)' : 'transparent' }}></span>
+                    <FileCode size={14} /> outliers.c (C)
+                  </button>
                 </div>
                 <div className="code-editor-dots">
                   <span className="code-editor-dot red"></span>
@@ -999,45 +1012,89 @@ function App() {
                 </div>
               </div>
               <div className="code-container">
-                <pre>
-                  {/* Styled lines with custom syntax coloring */}
-                  <div className="code-line"><span className="code-ln">1</span><span className="code-content"><span className="token-kw">function</span> <span className="token-fn">processSensorData</span>(readings, windowSize, threshold, k) &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">2</span><span className="code-content">  <span className="token-kw">const</span> smoothed = [];</span></div>
-                  <div className="code-line"><span className="code-ln">3</span><span className="code-content">  <span className="token-kw">let</span> outlierCount = <span className="token-num">0</span>;</span></div>
-                  <div className="code-line"><span className="code-ln">4</span><span className="code-content">  <span className="token-kw">const</span> outlierIndices = [];</span></div>
-                  <div className="code-line"><span className="code-ln">5</span><span className="code-content"></span></div>
-                  <div className="code-line"><span className="code-ln">6</span><span className="code-content">  <span className="token-kw">for</span> (<span className="token-kw">let</span> i = <span className="token-num">0</span>; i &lt; readings.length; i++) &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">7</span><span className="code-content">    <span className="token-kw">const</span> reading = readings[i];</span></div>
-                  <div className="code-line"><span className="code-ln">8</span><span className="code-content">    <span className="token-kw">const</span> windowStart = <span className="token-fn">Math.max</span>(<span className="token-num">0</span>, i - windowSize);</span></div>
-                  <div className="code-line"><span className="code-ln">9</span><span className="code-content">    <span className="token-kw">const</span> windowEnd = i - <span className="token-num">1</span>;</span></div>
-                  <div className="code-line"><span className="code-ln">10</span><span className="code-content"></span></div>
-                  <div className="code-line"><span className="code-ln">11</span><span className="code-content">    <span className="token-kw">let</span> movingAverage = <span className="token-num">0</span>;</span></div>
-                  <div className="code-line"><span className="code-ln">12</span><span className="code-content">    <span className="token-kw">if</span> (windowEnd &gt;= windowStart) &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">13</span><span className="code-content">      <span className="token-kw">let</span> sum = <span className="token-num">0</span>;</span></div>
-                  <div className="code-line"><span className="code-ln">14</span><span className="code-content">      <span className="token-kw">let</span> count = <span className="token-num">0</span>;</span></div>
-                  <div className="code-line"><span className="code-ln">15</span><span className="code-content">      <span className="token-kw">for</span> (<span className="token-kw">let</span> j = windowStart; j &lt;= windowEnd; j++) &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">16</span><span className="code-content">        sum += smoothed[j];</span></div>
-                  <div className="code-line"><span className="code-ln">17</span><span className="code-content">        count++;</span></div>
-                  <div className="code-line"><span className="code-ln">18</span><span className="code-content">      &#125;</span></div>
-                  <div className="code-line"><span className="code-ln">19</span><span className="code-content">      movingAverage = sum / count;</span></div>
-                  <div className="code-line"><span className="code-ln">20</span><span className="code-content">    &#125; <span className="token-kw">else</span> &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">21</span><span className="code-content">      <span className="token-comment">// Warm-up boundary (i = 0)</span></span></div>
-                  <div className="code-line"><span className="code-ln">22</span><span className="code-content">      movingAverage = reading;</span></div>
-                  <div className="code-line"><span className="code-ln">23</span><span className="code-content">    &#125;</span></div>
-                  <div className="code-line"><span className="code-ln">24</span><span className="code-content"></span></div>
-                  <div className="code-line"><span className="code-ln">25</span><span className="code-content">    <span className="token-kw">const</span> difference = <span className="token-fn">Math.abs</span>(reading - movingAverage);</span></div>
-                  <div className="code-line"><span className="code-ln">26</span><span className="code-content">    <span className="token-kw">const</span> isOutlier = difference &gt; (k * threshold);</span></div>
-                  <div className="code-line"><span className="code-ln">27</span><span className="code-content"></span></div>
-                  <div className="code-line"><span className="code-ln">28</span><span className="code-content">    <span className="token-kw">if</span> (isOutlier) &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">29</span><span className="code-content">      smoothed.<span className="token-fn">push</span>(movingAverage);</span></div>
-                  <div className="code-line"><span className="code-ln">30</span><span className="code-content">      outlierCount++;</span></div>
-                  <div className="code-line"><span className="code-ln">31</span><span className="code-content">    &#125; <span className="token-kw">else</span> &#123;</span></div>
-                  <div className="code-line"><span className="code-ln">32</span><span className="code-content">      smoothed.<span className="token-fn">push</span>(reading);</span></div>
-                  <div className="code-line"><span className="code-ln">33</span><span className="code-content">    &#125;</span></div>
-                  <div className="code-line"><span className="code-ln">34</span><span className="code-content">  &#125;</span></div>
-                  <div className="code-line"><span className="code-ln">35</span><span className="code-content">  <span className="token-kw">return</span> &#123; original: readings, smoothed, outlierCount &#125;;</span></div>
-                  <div className="code-line"><span className="code-ln">36</span><span className="code-content">&#125;</span></div>
-                </pre>
+                {activeCodeTab === 'js' ? (
+                  <pre>
+                    {/* Styled lines with custom syntax coloring */}
+                    <div className="code-line"><span className="code-ln">1</span><span className="code-content"><span className="token-kw">function</span> <span className="token-fn">processSensorData</span>(readings, windowSize, threshold, k) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">2</span><span className="code-content">  <span className="token-kw">const</span> smoothed = [];</span></div>
+                    <div className="code-line"><span className="code-ln">3</span><span className="code-content">  <span className="token-kw">let</span> outlierCount = <span className="token-num">0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">4</span><span className="code-content">  <span className="token-kw">const</span> outlierIndices = [];</span></div>
+                    <div className="code-line"><span className="code-ln">5</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">6</span><span className="code-content">  <span className="token-kw">for</span> (<span className="token-kw">let</span> i = <span className="token-num">0</span>; i &lt; readings.length; i++) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">7</span><span className="code-content">    <span className="token-kw">const</span> reading = readings[i];</span></div>
+                    <div className="code-line"><span className="code-ln">8</span><span className="code-content">    <span className="token-kw">const</span> windowStart = <span className="token-fn">Math.max</span>(<span className="token-num">0</span>, i - windowSize);</span></div>
+                    <div className="code-line"><span className="code-ln">9</span><span className="code-content">    <span className="token-kw">const</span> windowEnd = i - <span className="token-num">1</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">10</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">11</span><span className="code-content">    <span className="token-kw">let</span> movingAverage = <span className="token-num">0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">12</span><span className="code-content">    <span className="token-kw">if</span> (windowEnd &gt;= windowStart) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">13</span><span className="code-content">      <span className="token-kw">let</span> sum = <span className="token-num">0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">14</span><span className="code-content">      <span className="token-kw">let</span> count = <span className="token-num">0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">15</span><span className="code-content">      <span className="token-kw">for</span> (<span className="token-kw">let</span> j = windowStart; j &lt;= windowEnd; j++) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">16</span><span className="code-content">        sum += smoothed[j];</span></div>
+                    <div className="code-line"><span className="code-ln">17</span><span className="code-content">        count++;</span></div>
+                    <div className="code-line"><span className="code-ln">18</span><span className="code-content">      &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">19</span><span className="code-content">      movingAverage = sum / count;</span></div>
+                    <div className="code-line"><span className="code-ln">20</span><span className="code-content">    &#125; <span className="token-kw">else</span> &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">21</span><span className="code-content">      <span className="token-comment">// Warm-up boundary (i = 0)</span></span></div>
+                    <div className="code-line"><span className="code-ln">22</span><span className="code-content">      movingAverage = reading;</span></div>
+                    <div className="code-line"><span className="code-ln">23</span><span className="code-content">    &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">24</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">25</span><span className="code-content">    <span className="token-kw">const</span> difference = <span className="token-fn">Math.abs</span>(reading - movingAverage);</span></div>
+                    <div className="code-line"><span className="code-ln">26</span><span className="code-content">    <span className="token-kw">const</span> isOutlier = difference &gt; (k * threshold);</span></div>
+                    <div className="code-line"><span className="code-ln">27</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">28</span><span className="code-content">    <span className="token-kw">if</span> (isOutlier) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">29</span><span className="code-content">      smoothed.<span className="token-fn">push</span>(movingAverage);</span></div>
+                    <div className="code-line"><span className="code-ln">30</span><span className="code-content">      outlierCount++;</span></div>
+                    <div className="code-line"><span className="code-ln">31</span><span className="code-content">    &#125; <span className="token-kw">else</span> &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">32</span><span className="code-content">      smoothed.<span className="token-fn">push</span>(reading);</span></div>
+                    <div className="code-line"><span className="code-ln">33</span><span className="code-content">    &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">34</span><span className="code-content">  &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">35</span><span className="code-content">  <span className="token-kw">return</span> &#123; original: readings, smoothed, outlierCount &#125;;</span></div>
+                    <div className="code-line"><span className="code-ln">36</span><span className="code-content">&#125;</span></div>
+                  </pre>
+                ) : (
+                  <pre>
+                    <div className="code-line"><span className="code-ln">1</span><span className="code-content"><span className="token-comment">// C implementation of sliding window outlier smoothing</span></span></div>
+                    <div className="code-line"><span className="code-ln">2</span><span className="code-content"><span className="token-kw">#include</span> <span className="token-str">&lt;stdio.h&gt;</span></span></div>
+                    <div className="code-line"><span className="code-ln">3</span><span className="code-content"><span className="token-kw">#include</span> <span className="token-str">&lt;stdlib.h&gt;</span></span></div>
+                    <div className="code-line"><span className="code-ln">4</span><span className="code-content"><span className="token-kw">#include</span> <span className="token-str">&lt;math.h&gt;</span></span></div>
+                    <div className="code-line"><span className="code-ln">5</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">6</span><span className="code-content"><span className="token-kw">double</span>* <span className="token-fn">processSensorData</span>(<span className="token-kw">const</span> <span className="token-kw">double</span>* readings, <span className="token-kw">int</span> length, <span className="token-kw">int</span> windowSize, <span className="token-kw">double</span> threshold, <span className="token-kw">double</span> k, <span className="token-kw">int</span>* outlierCount) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">7</span><span className="code-content">    <span className="token-kw">double</span>* smoothed = (<span className="token-kw">double</span>*)<span className="token-fn">malloc</span>(length * <span className="token-kw">sizeof</span>(<span className="token-kw">double</span>));</span></div>
+                    <div className="code-line"><span className="code-ln">8</span><span className="code-content">    *outlierCount = <span className="token-num">0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">9</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">10</span><span className="code-content">    <span className="token-kw">for</span> (<span className="token-kw">int</span> i = <span className="token-num">0</span>; i &lt; length; i++) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">11</span><span className="code-content">        <span className="token-kw">double</span> reading = readings[i];</span></div>
+                    <div className="code-line"><span className="code-ln">12</span><span className="code-content">        <span className="token-kw">int</span> windowStart = (i - windowSize &lt; <span className="token-num">0</span>) ? <span className="token-num">0</span> : (i - windowSize);</span></div>
+                    <div className="code-line"><span className="code-ln">13</span><span className="code-content">        <span className="token-kw">int</span> windowEnd = i - <span className="token-num">1</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">14</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">15</span><span className="code-content">        <span className="token-kw">double</span> movingAverage = <span className="token-num">0.0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">16</span><span className="code-content">        <span className="token-kw">if</span> (windowEnd &gt;= windowStart) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">17</span><span className="code-content">            <span className="token-kw">double</span> sum = <span className="token-num">0.0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">18</span><span className="code-content">            <span className="token-kw">int</span> count = <span className="token-num">0</span>;</span></div>
+                    <div className="code-line"><span className="code-ln">19</span><span className="code-content">            <span className="token-kw">for</span> (<span className="token-kw">int</span> j = windowStart; j &lt;= windowEnd; j++) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">20</span><span className="code-content">                sum += smoothed[j];</span></div>
+                    <div className="code-line"><span className="code-ln">21</span><span className="code-content">                count++;</span></div>
+                    <div className="code-line"><span className="code-ln">22</span><span className="code-content">            &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">23</span><span className="code-content">            movingAverage = sum / count;</span></div>
+                    <div className="code-line"><span className="code-ln">24</span><span className="code-content">        &#125; <span className="token-kw">else</span> &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">25</span><span className="code-content">            movingAverage = reading;</span></div>
+                    <div className="code-line"><span className="code-ln">26</span><span className="code-content">        &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">27</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">28</span><span className="code-content">        <span className="token-kw">double</span> difference = <span className="token-fn">fabs</span>(reading - movingAverage);</span></div>
+                    <div className="code-line"><span className="code-ln">29</span><span className="code-content">        <span className="token-kw">int</span> isOutlier = difference &gt; (k * threshold);</span></div>
+                    <div className="code-line"><span className="code-ln">30</span><span className="code-content"></span></div>
+                    <div className="code-line"><span className="code-ln">31</span><span className="code-content">        <span className="token-kw">if</span> (isOutlier) &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">32</span><span className="code-content">            smoothed[i] = movingAverage;</span></div>
+                    <div className="code-line"><span className="code-ln">33</span><span className="code-content">            (*outlierCount)++;</span></div>
+                    <div className="code-line"><span className="code-ln">34</span><span className="code-content">        &#125; <span className="token-kw">else</span> &#123;</span></div>
+                    <div className="code-line"><span className="code-ln">35</span><span className="code-content">            smoothed[i] = reading;</span></div>
+                    <div className="code-line"><span className="code-ln">36</span><span className="code-content">        &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">37</span><span className="code-content">    &#125;</span></div>
+                    <div className="code-line"><span className="code-ln">38</span><span className="code-content">    <span className="token-kw">return</span> smoothed;</span></div>
+                    <div className="code-line"><span className="code-ln">39</span><span className="code-content">&#125;</span></div>
+                  </pre>
+                )}
               </div>
             </section>
 

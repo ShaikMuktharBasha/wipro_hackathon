@@ -908,17 +908,30 @@ body {
 }
 
 .code-editor-tab {
-  background: rgba(5, 7, 18, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(5, 7, 18, 0.4);
+  border: 1px solid transparent;
   border-bottom: none;
-  padding: 6px 14px;
+  padding: 8px 14px;
   border-radius: 6px 6px 0 0;
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   display: flex;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.code-editor-tab:hover {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.code-editor-tab.active {
+  background: rgba(3, 5, 12, 1);
+  border-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
 }
 
 .tab-indicator-dot {
