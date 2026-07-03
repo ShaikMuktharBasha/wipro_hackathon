@@ -987,3 +987,36 @@ body {
 .token-num { color: #fb923c; } /* Number */
 .token-comment { color: #6b7280; font-style: italic; } /* Comment */
 .token-op { color: #a5b4fc; } /* Operator */
+
+/* Simulator dimension labels (Orig vs Smooth) */
+.label-dim {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+/* Simulator natural language explanation block */
+.sim-narrative-card {
+  background: rgba(99, 102, 241, 0.04);
+  border-left: 4px solid var(--color-primary);
+  padding: 16px 20px;
+  border-radius: 0 12px 12px 0;
+  margin-top: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.sim-narrative-card strong {
+  color: var(--color-text-primary);
+}
+
+.sim-narrative-card.outlier-alert {
+  border-left-color: var(--color-anomaly);
+  background: rgba(244, 63, 94, 0.04);
+}
+

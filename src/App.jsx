@@ -143,6 +143,39 @@ function App() {
 
   const simSteps = getSimulationSteps();
 
+  const getStepNarrative = (stepIndex) => {
+    const step = simSteps[stepIndex];
+    if (!step) return '';
+    const { index, reading, windowValues, movingAverage, diff, limit, isOutlier } = step;
+    
+    if (index === 0) {
+      return (
+        <>
+          This is the first sensor reading in our series: <strong>{reading}</strong>. Since there is no historical reading available yet, the moving average defaults to the reading itself (<strong>{movingAverage.toFixed(1)}</strong>). The difference is <strong>0.00</strong>, which is less than our threshold of <strong>{limit}</strong>. This reading is considered <strong>Normal</strong>, so the smoothed output remains <strong>{reading}</strong>.
+        </>
+      );
+    }
+    
+    const count = windowValues.length;
+    const historyText = count < SIM_W
+      ? `Since we have fewer than ${SIM_W} previous readings (warm-up phase), we average all available smoothed history: [${windowValues.join(', ')}]`
+      : `We look at the sliding window of the previous ${SIM_W} smoothed readings: [${windowValues.join(', ')}]`;
+      
+    if (isOutlier) {
+      return (
+        <>
+          🚨 <strong>Anomaly Detected!</strong> The original sensor reading is <strong>{reading}</strong>. {historyText}, which averages to <strong>{movingAverage.toFixed(2)}</strong>. The reading deviates from this history by <strong>{diff.toFixed(2)}</strong>. Because this deviation is <strong>GREATER</strong> than our allowed limit of <strong>{limit.toFixed(2)}</strong> (k × threshold), we flag this point as an outlier. We smooth it out by replacing it with the historical average of <strong>{movingAverage.toFixed(2)}</strong>.
+        </>
+      );
+    } else {
+      return (
+        <>
+          This reading is <strong>Normal</strong>. The original reading is <strong>{reading}</strong>. {historyText}, which averages to <strong>{movingAverage.toFixed(2)}</strong>. The reading deviates from this history by only <strong>{diff.toFixed(2)}</strong>. Because this deviation is <strong>LESS than or equal to</strong> our allowed limit of <strong>{limit.toFixed(2)}</strong>, it is considered healthy and we keep the original value of <strong>{reading}</strong>.
+        </>
+      );
+    }
+  };
+
   // Verify backend server health
   const checkHealth = async () => {
     try {
@@ -812,9 +845,9 @@ function App() {
                       <div key={idx} className={elementClass}>
                         {label && <span className="sim-element-tag">{label}</span>}
                         <div className="sim-element-idx">Index #{idx}</div>
-                        <div className="sim-element-val">{val}</div>
+                        <div className="sim-element-val"><span className="label-dim">Orig:</span> {val}</div>
                         <div className="sim-element-smoothed">
-                          {idx <= simStep ? simSteps[idx].smoothedState[idx] : '?'}
+                          <span className="label-dim">Smooth:</span> {idx <= simStep ? (typeof simSteps[idx].smoothedState[idx] === 'number' ? simSteps[idx].smoothedState[idx].toFixed(1) : simSteps[idx].smoothedState[idx]) : '?'}
                         </div>
                       </div>
                     );
@@ -908,6 +941,17 @@ function App() {
                     </strong>
                   </div>
                 )}
+              </div>
+
+              {/* Dynamic Narrative Card */}
+              <div className={`sim-narrative-card ${simSteps[simStep].isOutlier ? 'outlier-alert' : ''}`}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontWeight: 600, color: 'var(--color-text-primary)' }}>
+                  <BookOpen size={16} style={{ color: simSteps[simStep].isOutlier ? 'var(--color-anomaly)' : 'var(--color-primary)' }} />
+                  <span>Plain English Explanation</span>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.95rem' }}>
+                  {getStepNarrative(simStep)}
+                </p>
               </div>
             </section>
 
